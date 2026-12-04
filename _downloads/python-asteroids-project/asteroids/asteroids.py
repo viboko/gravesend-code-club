@@ -15,7 +15,7 @@ HEIGHT = 600
 # Colours, as amounts of (red, green, blue), from 0 to 255.
 BACKGROUND_COLOUR = (0, 0, 0)
 SHIP_COLOUR = (255, 255, 255)
-ROCK_COLOUR = (170, 170, 170)
+ASTEROID_COLOUR = (170, 170, 170)
 BULLET_COLOUR = (255, 220, 0)
 
 

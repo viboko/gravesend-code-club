@@ -12,9 +12,9 @@ excerpt: "Write a space shooting game in Python with pygame. Fly your spaceship,
 Important! Before you get started, make sure you have Python and pygame set up on your computer: [Set up Python and pygame]({% link _posts/2026-10-03-set-up-pygame.md %})
 </div>
 
-In this project you'll make **Asteroids**, one of the oldest and most famous arcade games, in **Python**, using a library called **pygame**. You fly a spaceship around space, and shoot at giant rocks. Every time you hit a rock, it splits into two smaller ones. When the pieces are small enough, one more hit makes them disappear completely.
+In this project you'll make **Asteroids**, one of the oldest and most famous arcade games, in **Python**, using a library called **pygame**. You fly a spaceship around space, and shoot at giant space rocks, called *asteroids*. Every time you hit an asteroid, it splits into two smaller ones. When the pieces are small enough, one more hit makes them disappear completely.
 
-Clear all of the rocks off the screen to win - but don't crash into any of them! Once that's working, there's a big challenge at the end: add levels, with more and more rocks.
+Clear all of the asteroids off the screen to win - but don't crash into any of them! Once that's working, there's a big challenge at the end: add levels, with more and more asteroids.
 
 If you've made [Racecar in Python]({% link _posts/2026-10-04-python-racecar-project.md %}), some of this will feel familiar - the spaceship turns and moves in a very similar way to the car.
 
@@ -174,7 +174,7 @@ You'll learn about **sin** and **cos** in maths at school, where it's called **t
 
 ## 🌀 Step 5: Wrap around the edges
 
-In Asteroids, when something flies off one edge of the window, it comes straight back on at the opposite edge. If you fly off the right-hand side, you come back on at the left. The rocks will do this too, so let's write a function that we can use for both of them.
+In Asteroids, when something flies off one edge of the window, it comes straight back on at the opposite edge. If you fly off the right-hand side, you come back on at the left. The asteroids will do this too, so let's write a function that we can use for both of them.
 
 Find the comment that says `# (You'll write more functions here.)`, and add this function underneath it:
 
@@ -311,65 +311,65 @@ Run the game, and press the space bar to fire!
 
 ## 🪨 Step 7: Add an asteroid
 
-Time for something to shoot at! Each rock is a dictionary too, and it will start off going in a random direction. To pick a random direction, we need Python's **random** library. Add this line at the very top of the code, underneath `import pygame`:
+Time for something to shoot at! Each asteroid is a dictionary too, and it will start off going in a random direction. To pick a random direction, we need Python's **random** library. Add this line at the very top of the code, underneath `import pygame`:
 
 ```python
 import random
 ```
 
-We'll be making lots of rocks, so let's write a function that makes one. Add this underneath the `wrap_around` function:
+We'll be making lots of asteroids, so let's write a function that makes one. Add this underneath the `wrap_around` function:
 
 ```python
-def make_rock(position, size):
-    # A rock is a dictionary: a bundle of variables that belong together.
-    rock = {
-        # Where the rock is. We make a copy of the position, so that every
-        # rock has its own.
+def make_asteroid(position, size):
+    # An asteroid is a dictionary: a bundle of variables that belong together.
+    asteroid = {
+        # Where the asteroid is. We make a copy of the position, so that every
+        # asteroid has its own.
         "position": pygame.Vector2(position),
-        # Which way the rock is going, and how fast: a vector pointing right,
+        # Which way the asteroid is going, and how fast: a vector pointing right,
         # turned to face a random direction.
         "speed": pygame.Vector2(random.uniform(0.5, 1.5), 0).rotate(random.randint(0, 359)),
-        # How big the rock is - this is its radius, in pixels.
+        # How big the asteroid is - this is its radius, in pixels.
         "size": size,
     }
-    return rock
+    return asteroid
 ```
 
-When you use the function, you tell it **where** the rock goes, and how **big** it is. Then it gives you back a new rock.
+When you use the function, you tell it **where** the asteroid goes, and how **big** it is. Then it gives you back a new asteroid.
 
-* `random.randint(0, 359)` picks a random whole number from **0** to **359**, just like the **pick random** block in Scratch. That's the direction the rock goes in.
-* `random.uniform(0.5, 1.5)` picks a random number from **0.5** to **1.5**, which can have a decimal point in it. That's how fast the rock goes.
+* `random.randint(0, 359)` picks a random whole number from **0** to **359**, just like the **pick random** block in Scratch. That's the direction the asteroid goes in.
+* `random.uniform(0.5, 1.5)` picks a random number from **0.5** to **1.5**, which can have a decimal point in it. That's how fast the asteroid goes.
 
-Now let's make the first rock. We'll keep all of the rocks in a list, just like the bullets. Add this to the setup part, underneath `bullets = []`:
+Now let's make the first asteroid. We'll keep all of the asteroids in a list, just like the bullets. Add this to the setup part, underneath `bullets = []`:
 
 ```python
-# All of the rocks. To start with, there's one big rock, on the left-hand edge.
-rocks = []
-rocks.append(make_rock(pygame.Vector2(0, HEIGHT / 2), 40))
+# All of the asteroids. To start with, there's one big asteroid, on the left-hand edge.
+asteroids = []
+asteroids.append(make_asteroid(pygame.Vector2(0, HEIGHT / 2), 40))
 ```
 
 Next, add this to the update part, underneath the code that moves the bullets:
 
 ```python
-    # Move the rocks.
-    for rock in rocks:
-        rock["position"] = rock["position"] + rock["speed"]
-        wrap_around(rock["position"])
+    # Move the asteroids.
+    for asteroid in asteroids:
+        asteroid["position"] = asteroid["position"] + asteroid["speed"]
+        wrap_around(asteroid["position"])
 ```
 
 And last of all, add this to the drawing part, *above* the code that draws the bullets:
 
 ```python
-    # Draw every rock, as a circle outline 2 pixels thick.
-    for rock in rocks:
-        pygame.draw.circle(screen, ROCK_COLOUR, rock["position"], rock["size"], 2)
+    # Draw every asteroid, as a circle outline 2 pixels thick.
+    for asteroid in asteroids:
+        pygame.draw.circle(screen, ASTEROID_COLOUR, asteroid["position"], asteroid["size"], 2)
 ```
 
 The extra **2** at the end tells pygame to only draw the *outline* of the circle, **2** pixels thick, instead of filling it in.
 
-Run the game a few times. Each time, the rock should drift off in a different direction. You can't shoot it yet, though - the bullets go straight through!
+Run the game a few times. Each time, the asteroid should drift off in a different direction. You can't shoot it yet, though - the bullets go straight through!
 
-* *Can you add a second rock?*
+* *Can you add a second asteroid?*
 
 ---
 
@@ -378,28 +378,28 @@ Run the game a few times. Each time, the rock should drift off in a different di
 
 ## 🎯 Step 8: Shoot the asteroid
 
-Each time round the game loop, we need to check every bullet against every rock, to see if any of them have hit each other. That's a **for** loop inside another **for** loop!
+Each time round the game loop, we need to check every bullet against every asteroid, to see if any of them have hit each other. That's a **for** loop inside another **for** loop!
 
-Add this to the update part, underneath the code that moves the rocks:
+Add this to the update part, underneath the code that moves the asteroids:
 
 ```python
-    # Has a bullet hit a rock?
+    # Has a bullet hit an asteroid?
     for bullet in bullets[:]:
-        for rock in rocks[:]:
-            if bullet["position"].distance_to(rock["position"]) < rock["size"]:
-                # Get rid of the bullet and the rock.
+        for asteroid in asteroids[:]:
+            if bullet["position"].distance_to(asteroid["position"]) < asteroid["size"]:
+                # Get rid of the bullet and the asteroid.
                 bullets.remove(bullet)
-                rocks.remove(rock)
+                asteroids.remove(asteroid)
 
-                # This bullet's gone now, so stop checking it against rocks.
+                # This bullet's gone now, so stop checking it against asteroids.
                 break
 ```
 
-How do we know if a bullet has hit a rock? `distance_to` works out how far it is from the bullet to the middle of the rock. The rock's **size** is its radius - the distance from its middle to its edge. So if the bullet is *closer* to the middle than that, it must be inside the rock!
+How do we know if a bullet has hit an asteroid? `distance_to` works out how far it is from the bullet to the middle of the asteroid. The asteroid's **size** is its radius - the distance from its middle to its edge. So if the bullet is *closer* to the middle than that, it must be inside the asteroid!
 
-When a bullet hits a rock, we take both of them out of their lists. Then `break` jumps straight out of the inner **for** loop. The bullet has gone, so there's no point checking it against any more rocks - and if we tried to take it out of the list a second time, Python would stop with an error.
+When a bullet hits an asteroid, we take both of them out of their lists. Then `break` jumps straight out of the inner **for** loop. The bullet has gone, so there's no point checking it against any more asteroids - and if we tried to take it out of the list a second time, Python would stop with an error.
 
-Run the game, and shoot the rock!
+Run the game, and shoot the asteroid!
 
 <details markdown="1">
 <summary>🤓 Try this: what goes wrong without the <code>[:]</code>?</summary>
@@ -419,9 +419,9 @@ While a **for** loop goes through a list, it keeps count of where it's got to: t
 
 Now try it again with `for n in numbers[:]:` instead. This time, the loop goes through a *copy* of the list, which doesn't change, so nothing gets skipped, and the list ends up empty.
 
-In our game, if a bullet hits a rock and gets taken out of the list, the next bullet would be skipped - so it could fly straight through a rock without hitting it! That's why we go through `bullets[:]`.
+In our game, if a bullet hits an asteroid and gets taken out of the list, the next bullet would be skipped - so it could fly straight through an asteroid without hitting it! That's why we go through `bullets[:]`.
 
-Going through `rocks[:]` is just to be safe. We `break` straight after taking a rock out, so the loop never gets the chance to skip one. But it's a good habit: whenever you take things out of a list inside a **for** loop, go through a copy.
+Going through `asteroids[:]` is just to be safe. We `break` straight after taking an asteroid out, so the loop never gets the chance to skip one. But it's a good habit: whenever you take things out of a list inside a **for** loop, go through a copy.
 
 </details>
 
@@ -432,37 +432,37 @@ Going through `rocks[:]` is just to be safe. We `break` straight after taking a 
 
 ## ✂️ Step 9: Split the asteroids
 
-In Asteroids, big rocks don't just disappear - they split into two smaller rocks, and those split into even smaller rocks. Only the smallest rocks disappear when you hit them.
+In Asteroids, big asteroids don't just disappear - they split into two smaller ones, and those split into even smaller ones. Only the smallest ones disappear when you hit them.
 
-Our big rocks have a size of **40**. When one gets hit, we'll make two new rocks with a size of **20**, in the same place. When one of *those* gets hit, we'll make two rocks with a size of **10**. And when one of those gets hit, it just disappears.
+Our big asteroids have a size of **40**. When one gets hit, we'll make two new asteroids with a size of **20**, in the same place. When one of *those* gets hit, we'll make two asteroids with a size of **10**. And when one of those gets hit, it just disappears.
 
 Change the code from the last step, adding the new lines in the middle, so that it looks like this:
 
 ```python
-    # Has a bullet hit a rock?
+    # Has a bullet hit an asteroid?
     for bullet in bullets[:]:
-        for rock in rocks[:]:
-            if bullet["position"].distance_to(rock["position"]) < rock["size"]:
-                # Get rid of the bullet and the rock.
+        for asteroid in asteroids[:]:
+            if bullet["position"].distance_to(asteroid["position"]) < asteroid["size"]:
+                # Get rid of the bullet and the asteroid.
                 bullets.remove(bullet)
-                rocks.remove(rock)
+                asteroids.remove(asteroid)
 
-                # If the rock was big enough, split it into two smaller ones.
-                if rock["size"] > 10:
-                    rocks.append(make_rock(rock["position"], rock["size"] / 2))
-                    rocks.append(make_rock(rock["position"], rock["size"] / 2))
+                # If the asteroid was big enough, split it into two smaller ones.
+                if asteroid["size"] > 10:
+                    asteroids.append(make_asteroid(asteroid["position"], asteroid["size"] / 2))
+                    asteroids.append(make_asteroid(asteroid["position"], asteroid["size"] / 2))
 
-                # This bullet's gone now, so stop checking it against rocks.
+                # This bullet's gone now, so stop checking it against asteroids.
                 break
 ```
 
-`rock["size"] / 2` is half the size of the rock that got hit. The `make_rock` function gives each new rock its own random direction, so the two pieces fly off different ways.
+`asteroid["size"] / 2` is half the size of the asteroid that got hit. The `make_asteroid` function gives each new asteroid its own random direction, so the two pieces fly off different ways.
 
-Remember the comment in `make_rock` about making a *copy* of the position? This is why! Both of the new rocks start in the same place. If they shared the same Vector2, moving one of them would move the other one too, and they'd stick together forever.
+Remember the comment in `make_asteroid` about making a *copy* of the position? This is why! Both of the new asteroids start in the same place. If they shared the same Vector2, moving one of them would move the other one too, and they'd stick together forever.
 
-Run the game, and blast the rock into tiny pieces!
+Run the game, and blast the asteroid into tiny pieces!
 
-* *How many times do you have to hit one big rock to get rid of it completely?*
+* *How many times do you have to hit one big asteroid to get rid of it completely?*
 * *What happens if you change **10** to **5**?*
 
 ---
@@ -472,16 +472,16 @@ Run the game, and blast the rock into tiny pieces!
 
 ## 💀 Step 10: Don't crash - and clear the screen to win!
 
-At the moment, the ship can fly straight through the rocks. That's far too easy! If the ship hits a rock, it should crash, and you have to start again. And if you shoot every last piece of rock, you win!
+At the moment, the ship can fly straight through the asteroids. That's far too easy! If the ship hits an asteroid, it should crash, and you have to start again. And if you shoot every last piece, you win!
 
-Either way, we want to write a message on the screen. To write on the screen, we need a **font**. Add this to the setup part, underneath the code that makes the first rock:
+Either way, we want to write a message on the screen. To write on the screen, we need a **font**. Add this to the setup part, underneath the code that makes the first asteroid:
 
 ```python
 # A font, for writing messages on the screen. 64 is how big the letters are.
 font = pygame.font.Font(None, 64)
 ```
 
-Then add this function underneath the `make_rock` function:
+Then add this function underneath the `make_asteroid` function:
 
 ```python
 def show_message(text):
@@ -496,46 +496,46 @@ def show_message(text):
 * `screen.blit(...)` draws the picture in the middle of the window, and `pygame.display.flip()` shows it on the screen.
 * `pygame.time.wait(2000)` waits for **2000** milliseconds, which is **2** seconds.
 
-Now, how do we know if the ship has crashed? We can check in the same way as the bullets: if the middle of the ship is close enough to the middle of a rock, they must be touching. The ship is about **10** pixels from its middle to its edge, so we'll add that on to the rock's size.
+Now, how do we know if the ship has crashed? We can check in the same way as the bullets: if the middle of the ship is close enough to the middle of an asteroid, they must be touching. The ship is about **10** pixels from its middle to its edge, so we'll add that on to the asteroid's size.
 
-Add this to the end of the update part, underneath the code that checks whether a bullet has hit a rock (make sure it's lined up with the `for` at the start of that code, not inside it):
+Add this to the end of the update part, underneath the code that checks whether a bullet has hit an asteroid (make sure it's lined up with the `for` at the start of that code, not inside it):
 
 ```python
-    # Has the ship crashed into a rock?
-    for rock in rocks:
-        if ship_position.distance_to(rock["position"]) < rock["size"] + 10:
+    # Has the ship crashed into an asteroid?
+    for asteroid in asteroids:
+        if ship_position.distance_to(asteroid["position"]) < asteroid["size"] + 10:
             show_message("Crashed!")
 
-            # Put the ship back in the middle, and start again with one big rock.
+            # Put the ship back in the middle, and start again with one big asteroid.
             ship_position = pygame.Vector2(CENTRE)
             ship_speed = pygame.Vector2(0, 0)
             ship_angle = 270
-            rocks = []
-            rocks.append(make_rock(pygame.Vector2(0, HEIGHT / 2), 40))
+            asteroids = []
+            asteroids.append(make_asteroid(pygame.Vector2(0, HEIGHT / 2), 40))
             break
 ```
 
-After a crash, there's a brand new rock, so `break` stops checking the old ones.
+After a crash, there's a brand new asteroid, so `break` stops checking the old ones.
 
 Last of all, let's check whether you've won. Add this underneath the code you've just added:
 
 ```python
-    # Have all of the rocks gone?
-    if len(rocks) == 0:
+    # Have all of the asteroids gone?
+    if len(asteroids) == 0:
         show_message("You win!")
 
-        # Put the ship back in the middle, and start again with one big rock.
+        # Put the ship back in the middle, and start again with one big asteroid.
         ship_position = pygame.Vector2(CENTRE)
         ship_speed = pygame.Vector2(0, 0)
         ship_angle = 270
-        rocks.append(make_rock(pygame.Vector2(0, HEIGHT / 2), 40))
+        asteroids.append(make_asteroid(pygame.Vector2(0, HEIGHT / 2), 40))
 ```
 
-`len(rocks)` tells us how many things there are in the `rocks` list. When it's **0**, there are no rocks left!
+`len(asteroids)` tells us how many things there are in the `asteroids` list. When it's **0**, there are no asteroids left!
 
-Why do we put the ship back in the middle each time? The new rock starts on the left-hand edge. If the ship was over there, it would crash straight away, which would be a bit unfair!
+Why do we put the ship back in the middle each time? The new asteroid starts on the left-hand edge. If the ship was over there, it would crash straight away, which would be a bit unfair!
 
-Now try flying into a rock. Crash! Then see if you can clear the screen without crashing.
+Now try flying into an asteroid. Crash! Then see if you can clear the screen without crashing.
 
 * *What happens if you change **10** to **0**, or to **30**? Which is the fairest?*
 
@@ -546,13 +546,13 @@ Now try flying into a rock. Crash! Then see if you can clear the screen without 
 
 ## 🤔 Challenges
 
-* *Can you give the player 3 lives, and show "Game over" when they've all gone? Hint: instead of starting again with a new rock when you crash, just put the ship back in the middle.*
-* *Can you add a score? Small rocks are hardest to hit, so they could be worth the most points.*
-* *Can you make the small rocks go faster than the big ones? Hint: look at `random.uniform` in `make_rock`.*
+* *Can you give the player 3 lives, and show "Game over" when they've all gone? Hint: instead of starting again with a new asteroid when you crash, just put the ship back in the middle.*
+* *Can you add a score? Small asteroids are hardest to hit, so they could be worth the most points.*
+* *Can you make the small asteroids go faster than the big ones? Hint: look at `random.uniform` in `make_asteroid`.*
 * *Can you draw a flame coming out of the back of the ship while the engine is firing? Hint: look at how `draw_ship` works out where the corners go.*
-* *Can you make the rocks look rocky and lumpy, instead of round? Hint: `pygame.draw.polygon` draws a shape from a list of corners, just like the ship.*
-* *Can you play a sound when a rock gets hit? Look up `pygame.mixer.Sound` to find out how.*
-* *Big challenge: can you add levels? Level 1 starts with **1** big rock, level 2 starts with **2** big rocks, and so on. Hints: you'll need a `level` variable that goes up by **1** each time you clear the screen, and a **for** loop to make that many rocks. Start each rock at a random place on the left-hand edge, with `random.randint(0, HEIGHT)`, so they don't all start on top of each other. Can you say "Level 2" instead of "You win!", and show which level you're on in the corner of the window?*
+* *Can you make the asteroids look rocky and lumpy, instead of round? Hint: `pygame.draw.polygon` draws a shape from a list of corners, just like the ship.*
+* *Can you play a sound when an asteroid gets hit? Look up `pygame.mixer.Sound` to find out how.*
+* *Big challenge: can you add levels? Level 1 starts with **1** big asteroid, level 2 starts with **2** big asteroids, and so on. Hints: you'll need a `level` variable that goes up by **1** each time you clear the screen, and a **for** loop to make that many asteroids. Start each asteroid at a random place on the left-hand edge, with `random.randint(0, HEIGHT)`, so they don't all start on top of each other. Can you say "Level 2" instead of "You win!", and show which level you're on in the corner of the window?*
 * *What else can you think of?*
 
 </section>
