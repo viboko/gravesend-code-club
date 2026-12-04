@@ -24,7 +24,7 @@ BULLET_COLOUR = (255, 220, 0)
 # ---------------------------------------------------------------------------
 
 def draw_ship():
-    # Work out where the corners of the ship go: make an arrow from the
+    # Work out where the corners of the ship go: make a vector from the
     # middle of the ship to each corner, then turn it to face the same way
     # as the ship.
     nose = ship_position + pygame.Vector2(15, 0).rotate(ship_angle)

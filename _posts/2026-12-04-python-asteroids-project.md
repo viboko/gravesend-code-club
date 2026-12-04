@@ -56,13 +56,13 @@ At the top are the **settings**: how big the window is, and the colours of every
 
 Near the bottom is the **game loop**. It starts with `while running:`, and everything indented underneath it happens again and again, **60 times a second**, until the game ends. It's just like a **forever** block in Scratch.
 
-Where the ship is gets stored in a **Vector2**, called `ship_position`. A Vector2 is like an arrow: it has an **x** part (how far across) and a **y** part (how far down). We'll use Vector2s for *where* things are, and also for which way they're *going*, and how fast.
+Where the ship is gets stored in a **Vector2**, called `ship_position`. Vector2 is short for *2D vector*. A vector has an **x** part (how far across) and a **y** part (how far down). We'll use Vector2s for *where* things are, and also for which way they're *going*, and how fast.
 
 ⚠️ **Watch out**: this isn't quite the same as Scratch! In Scratch, **x: 0, y: 0** is the middle of the stage, and **y** goes *up*. In pygame, **0, 0** is the *top-left* corner of the window, and **y** goes *down*.
 
 That's why the angles are different from Scratch too. An angle of **0** means the ship is pointing right, and the angle goes round *clockwise*, so **90** is down, **180** is left, and **270** is up.
 
-The `draw_ship` function draws the ship. A function is a set of instructions with a name, a bit like a custom block in Scratch. It works out where the ship's 4 corners go, by turning an arrow to each corner round by `ship_angle`, and then joins the corners up with lines.
+The `draw_ship` function draws the ship. A function is a set of instructions with a name, a bit like a custom block in Scratch. It works out where the ship's 4 corners go, by turning a vector to each corner round by `ship_angle`, and then joins the corners up with lines.
 
 * *Try changing `ship_angle = 270` to **0**, and run the game again. Which way is the ship pointing now? What about **45**? (Change it back to **270** afterwards.)*
 * *Can you make the ship bigger? Hint: look at the numbers in the `draw_ship` function.*
@@ -126,9 +126,9 @@ Then add this to the game loop, underneath the code that turns the ship:
     ship_position = ship_position + ship_speed
 ```
 
-`pygame.Vector2(0.1, 0)` is a tiny arrow pointing right. `.rotate(ship_angle)` turns it so that it points the same way as the ship. Then we add it on to `ship_speed`, which gives the ship a little push in the direction it's facing.
+`pygame.Vector2(0.1, 0)` is a tiny vector pointing right. `.rotate(ship_angle)` turns it so that it points the same way as the ship. Then we add it on to `ship_speed`, which gives the ship a little push in the direction it's facing.
 
-When you add two Vector2s together, pygame adds the **x** parts together, and the **y** parts together. So `ship_position + ship_speed` moves the ship along the `ship_speed` arrow.
+When you add two Vector2s together, pygame adds the **x** parts together, and the **y** parts together. So `ship_position + ship_speed` moves the ship along the `ship_speed` vector.
 
 Run the game, and try flying around. Uh-oh - it's really hard to stop! And if you fly off the edge of the window, the ship is gone forever. Let's fix those one at a time.
 
@@ -139,17 +139,17 @@ First, let's make the ship slow down a tiny bit on its own. Real space doesn't w
     ship_speed = ship_speed * 0.98
 ```
 
-Multiplying a Vector2 by **0.98** makes the arrow a little bit shorter, but keeps it pointing the same way. So each time round the game loop, the ship keeps **98%** of its speed. That also gives the ship a top speed, because the faster it goes, the more speed it loses each time.
+Multiplying a Vector2 by **0.98** makes the vector a little bit smaller, but keeps it pointing the same way. So each time round the game loop, the ship keeps **98%** of its speed. That also gives the ship a top speed, because the faster it goes, the more speed it loses each time.
 
 <details markdown="1">
 <summary>🤓 Want to know how <code>rotate</code> works it out? (You don't need this to finish the game!)</summary>
 
-When the arrow points to the right, it's easy: it goes **0.1** across, and **0** down. But when it's pointing at an angle, some of it goes across, and some goes down. The arrow, the "across" part and the "down" part make a right-angled triangle.
+When the vector points to the right, it's easy: it goes **0.1** across, and **0** down. But when it's pointing at an angle, some of it goes across, and some goes down. The vector, the "across" part and the "down" part make a right-angled triangle.
 
 Mathematicians worked out long ago how the sides of a triangle like this depend on the angle, and gave the answers names:
 
-* **cos** (short for *cosine*) is how much of the arrow goes **across**. At **0** degrees it's **1** (all of it), and at **90** degrees it's **0** (none of it).
-* **sin** (short for *sine*) is how much of the arrow goes **down**. At **0** degrees it's **0**, and at **90** degrees it's **1**.
+* **cos** (short for *cosine*) is how much of the vector goes **across**. At **0** degrees it's **1** (all of it), and at **90** degrees it's **0** (none of it).
+* **sin** (short for *sine*) is how much of the vector goes **down**. At **0** degrees it's **0**, and at **90** degrees it's **1**.
 
 So `pygame.Vector2(0.1, 0).rotate(ship_angle)` is really doing this:
 
@@ -234,7 +234,7 @@ Each bullet needs to know three things: where it is, which way it's going and ho
 A dictionary goes inside curly brackets **{ }**. Each variable in it has a name, in quotes, then a **:**, then its value. To get one of the values back out of the dictionary, you put its name in square brackets, like `bullet["speed"]`.
 
 * The bullet's **position** starts at the nose of the ship - the same place `draw_ship` puts the nose.
-* Its **speed** is an arrow **8** pixels long, pointing the same way as the ship.
+* Its **speed** is a vector **8** pixels long, pointing the same way as the ship.
 * `bullets.append(bullet)` adds the new bullet to the end of the list.
 
 Next, we need to move the bullets. Add this to the update part, underneath `wrap_around(ship_position)`:
@@ -327,7 +327,7 @@ def make_rock(position, size):
         # Where the rock is. We make a copy of the position, so that every
         # rock has its own.
         "position": pygame.Vector2(position),
-        # Which way the rock is going, and how fast: an arrow pointing right,
+        # Which way the rock is going, and how fast: a vector pointing right,
         # turned to face a random direction.
         "speed": pygame.Vector2(random.uniform(0.5, 1.5), 0).rotate(random.randint(0, 359)),
         # How big the rock is - this is its radius, in pixels.
