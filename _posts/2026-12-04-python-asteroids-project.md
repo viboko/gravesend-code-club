@@ -401,7 +401,29 @@ When a bullet hits a rock, we take both of them out of their lists. Then `break`
 
 Run the game, and shoot the rock!
 
-* *Why do you think we use `bullets[:]` and `rocks[:]` here?*
+<details markdown="1">
+<summary>🤓 Try this: what goes wrong without the <code>[:]</code>?</summary>
+
+In Step 6, we said Python gets muddled if you take things out of a list while you're going through it. You can see this for yourself. Type this into the **Shell** part of Thonny (press **Enter** after each line, and twice after the **for** loop):
+
+```python
+numbers = [1, 2, 3, 4]
+for n in numbers:
+    numbers.remove(n)
+print(numbers)
+```
+
+You'd expect the list to be empty, because we took every number out... but it says **[2, 4]**! What happened?
+
+While a **for** loop goes through a list, it keeps count of where it's got to: the first thing in the list, then the second, then the third. When we take out **1**, everything else shuffles along one place, so **2** is now first. But the loop has already done the first thing, so next it does the *second* thing - which is now **3**. Poor old **2** gets skipped!
+
+Now try it again with `for n in numbers[:]:` instead. This time, the loop goes through a *copy* of the list, which doesn't change, so nothing gets skipped, and the list ends up empty.
+
+In our game, if a bullet hits a rock and gets taken out of the list, the next bullet would be skipped - so it could fly straight through a rock without hitting it! That's why we go through `bullets[:]`.
+
+Going through `rocks[:]` is just to be safe. We `break` straight after taking a rock out, so the loop never gets the chance to skip one. But it's a good habit: whenever you take things out of a list inside a **for** loop, go through a copy.
+
+</details>
 
 ---
 
