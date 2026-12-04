@@ -174,7 +174,7 @@ You'll learn about **sin** and **cos** in maths at school, where it's called **t
 
 ## 🌀 Step 5: Wrap around the edges
 
-In Asteroids, when something flies off one edge of the window, it comes straight back on at the opposite edge. If you fly off the right-hand side, you come back on at the left. The rocks and the bullets will do this too, so let's write a function that we can use for all of them.
+In Asteroids, when something flies off one edge of the window, it comes straight back on at the opposite edge. If you fly off the right-hand side, you come back on at the left. The rocks will do this too, so let's write a function that we can use for both of them.
 
 Find the comment that says `# (You'll write more functions here.)`, and add this function underneath it:
 
@@ -243,13 +243,12 @@ Next, we need to move the bullets. Add this to the update part, underneath `wrap
     # Move the bullets. Each bullet only lasts for 60 frames (1 second).
     for bullet in bullets[:]:
         bullet["position"] = bullet["position"] + bullet["speed"]
-        wrap_around(bullet["position"])
         bullet["time_left"] = bullet["time_left"] - 1
         if bullet["time_left"] == 0:
             bullets.remove(bullet)
 ```
 
-`for bullet in bullets[:]:` goes through the bullets one at a time, and runs the indented code underneath for each one. It moves the bullet, wraps it around the edges, and takes **1** off its `time_left`. When that gets down to **0**, `bullets.remove(bullet)` takes it out of the list.
+`for bullet in bullets[:]:` goes through the bullets one at a time, and runs the indented code underneath for each one. It moves the bullet, and takes **1** off its `time_left`. When that gets down to **0**, `bullets.remove(bullet)` takes it out of the list. The bullets don't wrap around the edges like the ship does - if one flies out of the window, it just carries on out of sight until its time runs out.
 
 Why `bullets[:]`, and not just `bullets`? Python gets muddled if you take things out of a list while you're going through it, and can skip some of them. `[:]` makes a copy of the list, so we go through the copy, and take bullets out of the real list.
 
@@ -294,7 +293,6 @@ Run the game, and press the space bar to fire!
     # Move the bullets. Each bullet only lasts for 60 frames (1 second).
     for bullet in bullets[:]:
         bullet["position"] = bullet["position"] + bullet["speed"]
-        wrap_around(bullet["position"])
         bullet["time_left"] = bullet["time_left"] - 1
         if bullet["time_left"] == 0:
             bullets.remove(bullet)
@@ -304,6 +302,7 @@ Run the game, and press the space bar to fire!
 
 * *Can you make the bullets go faster, or last for longer?*
 * *Can you make the bullets bigger?*
+* *Extra challenge: in the original arcade game, bullets wrap around the edges of the screen too. Can you make yours do that? Hint: you've already written a function that does it!*
 
 ---
 
