@@ -3,7 +3,7 @@ title: Asteroids in Python
 layout: project
 date: 2026-12-04
 tags: [python, project]
-excerpt: "Write a space shooting game in Python with pygame. Fly your spaceship, blast the asteroids into smaller and smaller pieces, and clear the screen to reach the next level!"
+excerpt: "Write a space shooting game in Python with pygame. Fly your spaceship, blast the asteroids into smaller and smaller pieces, and clear the screen to win!"
 ---
 
 <section markdown="1">
@@ -14,7 +14,7 @@ Important! Before you get started, make sure you have Python and pygame set up o
 
 In this project you'll make **Asteroids**, one of the oldest and most famous arcade games, in **Python**, using a library called **pygame**. You fly a spaceship around space, and shoot at giant rocks. Every time you hit a rock, it splits into two smaller ones. When the pieces are small enough, one more hit makes them disappear completely.
 
-Clear all of the rocks off the screen to get to the next level. Level 1 starts with **1** rock, level 2 starts with **2** rocks, and so on. How far can you get?
+Clear all of the rocks off the screen to win - but don't crash into any of them! Once that's working, there's a big challenge at the end: add levels, with more and more rocks.
 
 If you've made [Racecar in Python]({% link _posts/2026-10-04-python-racecar-project.md %}), some of this will feel familiar - the spaceship turns and moves in a very similar way to the car.
 
@@ -470,25 +470,18 @@ Run the game, and blast the rock into tiny pieces!
 </section>
 <section markdown="1">
 
-## 🏆 Step 10: Clear the screen to reach the next level
+## 💀 Step 10: Don't crash - and clear the screen to win!
 
-The aim of the game is to clear all of the rocks off the screen. When you do, you go up a level. Level 1 starts with **1** rock, level 2 starts with **2** rocks, and so on.
+At the moment, the ship can fly straight through the rocks. That's far too easy! If the ship hits a rock, it should crash, and you have to start again. And if you shoot every last piece of rock, you win!
 
-First, we need a function that makes as many big rocks as we ask for. Add this underneath the `make_rock` function:
+Either way, we want to write a message on the screen. To write on the screen, we need a **font**. Add this to the setup part, underneath the code that makes the first rock:
 
 ```python
-def make_rocks(how_many):
-    rocks = []
-    for i in range(how_many):
-        # Start each big rock somewhere along the left-hand edge.
-        position = pygame.Vector2(0, random.randint(0, HEIGHT))
-        rocks.append(make_rock(position, 40))
-    return rocks
+# A font, for writing messages on the screen. 64 is how big the letters are.
+font = pygame.font.Font(None, 64)
 ```
 
-`range(how_many)` counts from **0** up to (but not including) `how_many`, so the code inside the **for** loop runs `how_many` times. We don't actually use the number `i` - we just want to make a rock each time round.
-
-We also want to write messages on the screen, like "Level 2". Add this function underneath `make_rocks`:
+Then add this function underneath the `make_rock` function:
 
 ```python
 def show_message(text):
@@ -503,69 +496,9 @@ def show_message(text):
 * `screen.blit(...)` draws the picture in the middle of the window, and `pygame.display.flip()` shows it on the screen.
 * `pygame.time.wait(2000)` waits for **2000** milliseconds, which is **2** seconds.
 
-To write on the screen, we need a **font**. Now find the code in the setup part that makes the first rock:
+Now, how do we know if the ship has crashed? We can check in the same way as the bullets: if the middle of the ship is close enough to the middle of a rock, they must be touching. The ship is about **10** pixels from its middle to its edge, so we'll add that on to the rock's size.
 
-```python
-# All of the rocks. To start with, there's one big rock, on the left-hand edge.
-rocks = []
-rocks.append(make_rock(pygame.Vector2(0, HEIGHT / 2), 40))
-```
-
-and change it to this:
-
-```python
-# Fonts, for writing on the screen. The number is how big the letters are.
-font = pygame.font.Font(None, 64)
-small_font = pygame.font.Font(None, 32)
-
-# Level 1 starts with 1 rock, level 2 with 2 rocks, and so on.
-level = 1
-rocks = make_rocks(level)
-```
-
-Next, add this to the update part, underneath the code that checks whether a bullet has hit a rock (make sure it's lined up with the `for` at the start of that code, not inside it):
-
-```python
-    # Have all of the rocks gone?
-    if len(rocks) == 0:
-        level = level + 1
-        show_message("Level " + str(level))
-
-        # Put the ship back in the middle, and start the next level.
-        ship_position = pygame.Vector2(CENTRE)
-        ship_speed = pygame.Vector2(0, 0)
-        ship_angle = 270
-        rocks = make_rocks(level)
-```
-
-* `len(rocks)` tells us how many things there are in the `rocks` list. When it's **0**, there are no rocks left!
-* `str(level)` turns the level number into words, so that we can stick it on the end of "Level ".
-* We put the ship back in the middle, because the new rocks start on the left-hand edge. If the ship was over there, it would be a bit unfair!
-
-Finally, let's show the level all of the time. Add this to the drawing part, underneath `draw_ship()`:
-
-```python
-    # Show which level you're on, in the top-left corner.
-    level_text = small_font.render("Level " + str(level), True, SHIP_COLOUR)
-    screen.blit(level_text, (10, 10))
-```
-
-Run the game, and clear the screen. Can you get to level 3?
-
-* *Can you make the game start at level 5? Hint: you only need to change one number.*
-
----
-
-</section>
-<section markdown="1">
-
-## 💀 Step 11: Don't crash!
-
-At the moment, the ship can fly straight through the rocks. That's far too easy! If the ship hits a rock, it should crash, and you have to start the level again.
-
-We can check this in the same way as the bullets: if the middle of the ship is close enough to the middle of a rock, they must be touching. The ship is about **10** pixels from its middle to its edge, so we'll add that on to the rock's size.
-
-Add this to the end of the update part, underneath the code you added in the last step:
+Add this to the end of the update part, underneath the code that checks whether a bullet has hit a rock (make sure it's lined up with the `for` at the start of that code, not inside it):
 
 ```python
     # Has the ship crashed into a rock?
@@ -573,17 +506,36 @@ Add this to the end of the update part, underneath the code you added in the las
         if ship_position.distance_to(rock["position"]) < rock["size"] + 10:
             show_message("Crashed!")
 
-            # Put the ship back in the middle, and start the level again.
+            # Put the ship back in the middle, and start again with one big rock.
             ship_position = pygame.Vector2(CENTRE)
             ship_speed = pygame.Vector2(0, 0)
             ship_angle = 270
-            rocks = make_rocks(level)
+            rocks = []
+            rocks.append(make_rock(pygame.Vector2(0, HEIGHT / 2), 40))
             break
 ```
 
-After a crash, there's a brand new set of rocks, so `break` stops checking the old ones.
+After a crash, there's a brand new rock, so `break` stops checking the old ones.
 
-Now try flying into a rock. Crash! Can you clear the screen without crashing?
+Last of all, let's check whether you've won. Add this underneath the code you've just added:
+
+```python
+    # Have all of the rocks gone?
+    if len(rocks) == 0:
+        show_message("You win!")
+
+        # Put the ship back in the middle, and start again with one big rock.
+        ship_position = pygame.Vector2(CENTRE)
+        ship_speed = pygame.Vector2(0, 0)
+        ship_angle = 270
+        rocks.append(make_rock(pygame.Vector2(0, HEIGHT / 2), 40))
+```
+
+`len(rocks)` tells us how many things there are in the `rocks` list. When it's **0**, there are no rocks left!
+
+Why do we put the ship back in the middle each time? The new rock starts on the left-hand edge. If the ship was over there, it would crash straight away, which would be a bit unfair!
+
+Now try flying into a rock. Crash! Then see if you can clear the screen without crashing.
 
 * *What happens if you change **10** to **0**, or to **30**? Which is the fairest?*
 
@@ -594,12 +546,13 @@ Now try flying into a rock. Crash! Can you clear the screen without crashing?
 
 ## 🤔 Challenges
 
-* *Can you give the player 3 lives, and show "Game over" when they've all gone? Hint: instead of starting the level again when you crash, just put the ship back in the middle.*
+* *Can you give the player 3 lives, and show "Game over" when they've all gone? Hint: instead of starting again with a new rock when you crash, just put the ship back in the middle.*
 * *Can you add a score? Small rocks are hardest to hit, so they could be worth the most points.*
 * *Can you make the small rocks go faster than the big ones? Hint: look at `random.uniform` in `make_rock`.*
 * *Can you draw a flame coming out of the back of the ship while the engine is firing? Hint: look at how `draw_ship` works out where the corners go.*
 * *Can you make the rocks look rocky and lumpy, instead of round? Hint: `pygame.draw.polygon` draws a shape from a list of corners, just like the ship.*
 * *Can you play a sound when a rock gets hit? Look up `pygame.mixer.Sound` to find out how.*
+* *Big challenge: can you add levels? Level 1 starts with **1** big rock, level 2 starts with **2** big rocks, and so on. Hints: you'll need a `level` variable that goes up by **1** each time you clear the screen, and a **for** loop to make that many rocks. Start each rock at a random place on the left-hand edge, with `random.randint(0, HEIGHT)`, so they don't all start on top of each other. Can you say "Level 2" instead of "You win!", and show which level you're on in the corner of the window?*
 * *What else can you think of?*
 
 </section>
