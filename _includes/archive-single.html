@@ -42,6 +42,8 @@
   {% assign primary_tag = 'session' %}
 {% elsif post.tags contains 'how-to' %}
   {% assign primary_tag = 'how-to' %}
+{% elsif post.tags contains 'news' %}
+  {% assign primary_tag = 'news' %}
 {% endif %}
 
 <div class="{{ include.type | default: 'list' }}__item">
@@ -68,6 +70,6 @@
       {% endif %}
     </div>
     <time class="archive__item-date" datetime="{{ post.date | date_to_xmlschema }}">{{ formatted_date }}</time>
-    {% if post.excerpt %}<p class="archive__item-excerpt p-summary" itemprop="description">{{ post.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+    {% if post.excerpt %}<p class="archive__item-excerpt p-summary" itemprop="description">{{ post.excerpt | markdownify | strip_html | truncate: 240 }}</p>{% endif %}
   </article>
 </div>

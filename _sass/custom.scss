@@ -311,6 +311,36 @@ $code-club-green-text-bg: #2C8639;
     @include yiq-contrasted($code-club-green);
 }
 
+// The survey banner, in Code Club green rather than the grey surface so it
+// stands out from the page in both light and dark mode. White text on
+// $code-club-green-text-bg clears 4.5:1 at normal size; the button flips
+// to white with that green as its text.
+.banner--survey {
+    background: $code-club-green-text-bg;
+    color: #fff;
+
+    &:hover {
+        background: color.mix(#000, $code-club-green-text-bg, 15%);
+    }
+
+    .btn {
+        background: #fff;
+        color: $code-club-green-text-bg;
+    }
+}
+
+.banner__emoji {
+    font-size: 1.5em;
+    vertical-align: middle;
+    margin-inline-end: 0.3em;
+}
+
+// The post-based layouts' #main.content has its own top padding, which
+// would leave a gap between the masthead and a banner at the top of it.
+.content > .banner:first-child {
+    margin-top: -1rem;
+}
+
 .content {
     h1, h2, h3, h4, h5, h6 {
         .header-link {
@@ -600,6 +630,17 @@ summary {
     padding: 1.5em;
     margin-bottom: 1.5em;
 
+    // Let the card's own padding set the space at its top and bottom,
+    // rather than adding the margin of a heading or list inside it.
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child,
+    > :last-child > li:last-child {
+        margin-bottom: 0;
+    }
+
     // See the matching override in .option-list__item above.
     a:not(.btn) {
         color: var(--color-card-link);
@@ -624,6 +665,7 @@ $tag-colors: (
     micro-bit: $microbit-purple,
     python: $python-blue,
     flock-xr: #f15bb5,
+    news: #ff6b6b,
 );
 
 // Per-tag override of the lozenge text colour, for tags whose background

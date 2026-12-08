@@ -7,6 +7,7 @@ permalink: /about
 ---
 
 {% include next-club-banner.html %}
+{% include survey-banner.html %}
 
 <h1>About</h1>
 

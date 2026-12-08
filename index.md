@@ -21,6 +21,7 @@ header:
 ---
 
 {% include next-club-banner.html %}
+{% include survey-banner.html %}
 
 <div class="entries-list">
 {% for post in site.posts %}
