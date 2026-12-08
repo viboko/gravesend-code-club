@@ -5,6 +5,8 @@ layout: default
 {%- assign microbit_projects = page["microbit-projects"] -%}
 
 <div id="main" role="main" class="content">
+  {% include survey-banner.html %}
+
   {% include post-header.html %}
 
   <p>This month there were {{ scratch_projects | size }} Scratch projects demoed at Code Club!</p>

@@ -16,7 +16,7 @@
 {%- assign formatted_date = day | append: suffix | append: " " | append: month_year -%}
 {%- assign hide_after = event_date | date: "%Y-%m-%dT23:59:59+01:00" -%}
 
-<div class="banner" id="banner" data-hide-after="{{ hide_after }}">
+<div class="banner" id="next-club-banner" data-hide-after="{{ hide_after }}">
   <a class="banner-link" href="{{ site.code_club.signup_url }}" target="_blank" rel="noopener" aria-label="Sign up for the next Code Club, {{ formatted_date }}"></a>
   <div class="content">
     <span>Next Code Club: <b>{{ formatted_date }}</b></span>
@@ -24,4 +24,4 @@
   </div>
 </div>
 
-<script src="{{ '/assets/js/next-club-banner.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/banner.js' | relative_url }}"></script>

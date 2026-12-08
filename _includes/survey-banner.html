@@ -1,0 +1,20 @@
+{% comment %}
+  Temporary banner asking other clubs' leaders to fill in the survey,
+  linking to the post that explains it. Included at the top of every page
+  except that post, and hidden after site.survey.hide_after (see
+  assets/js/banner.js). Remove it, and its includes, once that's passed.
+{% endcomment %}
+{%- capture survey_post_url -%}{% post_url 2026-12-08-code-club-survey %}{%- endcapture -%}
+{%- unless page.url == survey_post_url -%}
+{%- assign hide_after = site.survey.hide_after | date: "%Y-%m-%dT23:59:59+00:00" -%}
+
+<div class="banner banner--survey" id="survey-banner" data-hide-after="{{ hide_after }}">
+  <a class="banner-link" href="{{ survey_post_url | relative_url }}" aria-label="Run or help at a Code Club? Find out about a 3-minute survey on safeguarding"></a>
+  <div class="content">
+    <span>Run or help at a Code Club? Please fill in a <b>3-minute survey</b> on safeguarding.</span>
+    <span class="btn btn--large">Find out more</span>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/banner.js' | relative_url }}"></script>
+{%- endunless -%}

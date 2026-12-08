@@ -27,3 +27,9 @@ permalink: /:year/:month/:day/:title
 code_club:
   next_date: 2026-12-04
   signup_url: "https://codeclub.org/en/clubs/3dc59716-415e-4837-b494-2b438ef63b65"
+
+# The survey for Code Club leaders, linked from the banner at the top of
+# every page (see _includes/survey-banner.html) until hide_after.
+survey:
+  url: "https://tally.so/r/4aQ1xA"
+  hide_after: 2027-01-17
