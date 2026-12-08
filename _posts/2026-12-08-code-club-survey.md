@@ -6,7 +6,7 @@ tags: [news]
 excerpt: "If you're an adult involved with Code Club, I'd love to hear how the online tools clubs use handle safeguarding, permissions and consent. It takes about 3 minutes."
 ---
 
-![A clipboard with a ticked checklist, beside a shield with a tick]({{ '/assets/img/code-club-survey/survey.svg' | relative_url }}){: .survey__image}
+[![Fill in the survey: a clipboard with a ticked checklist, beside a shield with a tick]({{ '/assets/img/code-club-survey/survey.svg' | relative_url }}){: .survey__image}]({{ site.survey.url }}){:target="_blank" rel="noopener"}
 
 If you're an adult involved with Code Club, whether you lead a club, volunteer, teach, or have a child who goes to one, I'd be really grateful if you could fill in a [short survey]({{ site.survey.url }}){:target="_blank" rel="noopener"}.
 
