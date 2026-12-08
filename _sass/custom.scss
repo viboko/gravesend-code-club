@@ -329,10 +329,13 @@ $code-club-green-text-bg: #2C8639;
     }
 }
 
-.banner__emoji {
-    font-size: 1.5em;
+// A clipboard-and-tick pictogram drawn in currentColor, so it's white on
+// the green survey banner.
+.banner__icon {
+    width: 2em;
+    height: 2em;
     vertical-align: middle;
-    margin-inline-end: 0.3em;
+    margin-inline-end: 0.75em;
 }
 
 // The post-based layouts' #main.content has its own top padding, which
