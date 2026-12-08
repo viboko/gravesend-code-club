@@ -311,6 +311,36 @@ $code-club-green-text-bg: #2C8639;
     @include yiq-contrasted($code-club-green);
 }
 
+// The survey banner, in Code Club green rather than the grey surface so it
+// stands out from the page in both light and dark mode. White text on
+// $code-club-green-text-bg clears 4.5:1 at normal size; the button flips
+// to white with that green as its text.
+.banner--survey {
+    background: $code-club-green-text-bg;
+    color: #fff;
+
+    &:hover {
+        background: color.mix(#000, $code-club-green-text-bg, 15%);
+    }
+
+    .btn {
+        background: #fff;
+        color: $code-club-green-text-bg;
+    }
+}
+
+.banner__emoji {
+    font-size: 1.5em;
+    vertical-align: middle;
+    margin-inline-end: 0.3em;
+}
+
+// The post-based layouts' #main.content has its own top padding, which
+// would leave a gap between the masthead and a banner at the top of it.
+.content > .banner:first-child {
+    margin-top: -1rem;
+}
+
 .content {
     h1, h2, h3, h4, h5, h6 {
         .header-link {
