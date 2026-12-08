@@ -630,6 +630,17 @@ summary {
     padding: 1.5em;
     margin-bottom: 1.5em;
 
+    // Let the card's own padding set the space at its top and bottom,
+    // rather than adding the margin of a heading or list inside it.
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child,
+    > :last-child > li:last-child {
+        margin-bottom: 0;
+    }
+
     // See the matching override in .option-list__item above.
     a:not(.btn) {
         color: var(--color-card-link);
@@ -654,6 +665,7 @@ $tag-colors: (
     micro-bit: $microbit-purple,
     python: $python-blue,
     flock-xr: #f15bb5,
+    news: #ff6b6b,
 );
 
 // Per-tag override of the lozenge text colour, for tags whose background
