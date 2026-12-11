@@ -88,3 +88,18 @@ reason = "Dev-only transitive dependency of @lhci/cli, only validates messages f
 id = "GHSA-c6wh-w8c3-cv3g" # glob 7.x, via pa11y-ci -> globby@7 (^7.1.1) and @lhci/cli -> chrome-launcher -> rimraf@3 (^7.1.3); fix is 14.x
 ignoreUntil = 2027-01-05
 reason = "Dev-only transitive dependency of accessibility tooling, only fed our own glob patterns; fix is outside the ranges its parents allow"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942" # css-what 6.x, via pa11y-ci -> cheerio (~1.2.0) -> cheerio-select (^6.1.0, even in its latest 2.1.0); fix is 8.1.0
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci, only parses selectors from our own pages; fix is outside the range its parent allows"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4" # css-what 6.x, via pa11y-ci -> cheerio (~1.2.0) -> cheerio-select (^6.1.0, even in its latest 2.1.0); fix is 8.1.0
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci, only parses selectors from our own pages; fix is outside the range its parent allows"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff" # css-what 6.x, via pa11y-ci -> cheerio (~1.2.0) -> cheerio-select (^6.1.0, even in its latest 2.1.0); fix is 8.1.0
+ignoreUntil = 2027-01-05
+reason = "Dev-only transitive dependency of pa11y-ci, only parses selectors from our own pages; fix is outside the range its parent allows"
